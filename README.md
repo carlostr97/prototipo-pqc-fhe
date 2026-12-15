@@ -16,14 +16,14 @@ Un client (infrastruttura critica) chiede a un server (CSIRT) di classificare un
 
 |File                | Ruolo                      ||
 |----------------|-------------------------------|-----------------------------|
-|train_model.py|Fase offline: pulizia del dataaset per campione, addestramento del modello quantizzato, compilazione FHE ed esportazione del pacchetto in fhe_deployment/
-|server.py|Server FastAPI: handshake ML-KEM-768, tunnel AES-256-GCM, inferenza FHE
-|client.py|Client: generazione delle chiavi FHE (nuove a ogni sessione), handshake, cifratura, invio e decifratura del verdetto
-|test_interop.py|Test separato di interoperabilità ML-KEM-768 tra liboqs e OpenSSL (tramite cryptography)
-requirement.txt|Versioni delle librerie usate.
+|`train_model.py`|Fase offline: pulizia del dataaset per campione, addestramento del modello quantizzato, compilazione FHE ed esportazione del pacchetto in `fhe_deployment/`
+|`server.py`|Server FastAPI: handshake ML-KEM-768, tunnel AES-256-GCM, inferenza FHE
+|`client.py`|Client: generazione delle chiavi FHE (nuove a ogni sessione), handshake, cifratura, invio e decifratura del verdetto
+|`test_interop.py`|Test separato di interoperabilità ML-KEM-768 tra liboqs e OpenSSL (tramite cryptography)
+|`requirement.txt`|Versioni delle librerie usate.
 
 
-Il dataset e la cartella fhe_deployment/ non sono inclusi: il prima va scaricato, la seconda si rigenera con train_model.py.
+Il dataset e la cartella `fhe_deployment/` non sono inclusi: il prima va scaricato, la seconda si rigenera con train_model.py.
 
 ---
 

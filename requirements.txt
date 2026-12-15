@@ -1,0 +1,14 @@
+# Python 3.11 (Concrete ML 1.9.0 non supporta Python 3.13)
+concrete-ml==1.9.0
+cryptography==51.0.1
+fastapi==0.165.2
+uvicorn==0.55.0
+requests==2.34.2
+xgboost==1.6.2
+scikit-learn==1.5.0
+pandas==2.0.3
+# pydantic: fissare la versione installata (pip show pydantic)
+pydantic
+# liboqs-python 0.16.1-dev: versione di sviluppo dal repository GitHub
+# (richiede la libreria C liboqs 0.16.0)
+git+https://github.com/open-quantum-safe/liboqs-python.git

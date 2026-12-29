@@ -41,7 +41,7 @@ Il dataset e la cartella `fhe_deployment/` non sono inclusi: il primo va scarica
 |fastapi|0.165.2
 |pydantic|2.14.4
 |uvicorn|0.55.0
-|requests|2.24.2
+|requests|2.34.2
 xgboost / scikit-learn / pandas|1.6.2 / 1.5.0 / 2.0.3
 
 ---

@@ -40,7 +40,8 @@ Il dataset e la cartella `fhe_deployment/` non sono inclusi: il prima va scarica
 |cryptography (con OpenSSL incorporato)|51.0.1 (OpenSSL 4.1.1)
 |fastapi|0.165.2
 |pydantic|2.14.4
-|uvicorn|2.34.2
+|uvicorn|0.55.0
+|requests|2.24.2
 xgboost / skikit-learn / pandas|1.6.2 / 1.5.0 / 2.0.3
 
 ---

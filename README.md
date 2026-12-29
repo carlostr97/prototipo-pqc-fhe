@@ -78,7 +78,7 @@ Scaricare file `Obfuscated-MalMem2022.csv` e metterlo in `dataset/`.
 
 Tutti i comandi vanno lanciati dalla cartella del progetto, con l'ambiente virtuale attivo.
 
-#### 1.Addestramento, compilazione ed esportazione (offline, una volta sola)
+#### 1. Addestramento, compilazione ed esportazione (offline, una volta sola)
 ```bash
 python train_model.py \
   --csv dataset/Obfuscated-MalMem2022.csv \
@@ -101,7 +101,7 @@ Per misurare l'effetto di `k` e `n_bits` sulle metriche:
 python train_model.py --csv dataset/Obfuscated-MalMem2022.csv --sweep
 ```
 
-#### 2.Avvio del server
+#### 2. Avvio del server
 
 In un terminale:
 ```bash
@@ -109,7 +109,7 @@ python server.py
 ```
 Il server carica il circuito FHE e resta in ascolto su http://localhost:8080.
 
-#### 3.Esecuzione del client
+#### 3. Esecuzione del client
 In un secondo terminale:
 ```bash
 python client.py --label malware
@@ -119,7 +119,7 @@ Opzioni: `--label any|benign|malware` (classe del campione), `--index N` (campio
 
 A ogni esecuzione il client genera chiavi FHE nuove in una cartella temporanea, cancellata al termine. L'esecuzione termina con il verdetto del server e il confronto con l'etichetta reale (`CORRETTO` o `ERRORE DI CLASSIFICAZIONE`)
 
-#### 4.Test di interoperabilità ML-KEM-768
+#### 4. Test di interoperabilità ML-KEM-768
 ```bash
 python test_interop.py
 python test_interop.py --n 1000
@@ -131,3 +131,36 @@ Risultato atteso:
 - ciphertext alterato: 100/100 segreti diversi (rifiuto implicito di ML-KEM)
 
 È un controllo di coerenza tra due implementazioni indipendenti, non una prova di correttezza.
+
+### 5. Misure e analisi (Capitolo 5 della tesi)
+Richiedono il pacchetto in `fhe_deployment/` (passo 1). `server.py` non deve essere già in esecuzione: `benchmark.py` lo avvia da solo.
+
+
+```bash
+#Tempi, dimensione e memoria (§5.2 e §5.3)
+python benchmark.py --csv dataset/Obfuscated-MalMem2022.csv
+
+#Verifica incrociata sul solo training set (§5.4)
+python verifica_incrociata.py --csv dataset/Obfuscated-MalMem2022.csv
+
+#Malware distinti a cui appartengono i falsi negativi (§5.4)
+python analisi_falsi_negativi.py --csv dataset/Obfuscated-MalMem2022.csv
+
+#Controllo sugli identificativi troncati (§5.4)
+python controllo_identificativi.py --csv dataset/Obfuscated-MalMem2022.csv
+````
+
+
+I file CSV e JSON nel repository sono i risultati riportati nella tesi.
+
+---
+
+### Limite noto: identificativo troncanti
+Per 43 malware l'identificativo nel nome del file è troncato e `train_model.py` non lo riconosce: 40 di essi compaiono sia nel training sia nel test set. Il codice non è stato corretto, per mantenere riproducibili i risultati della tesi. `controllo_identificativi.py` mosta che, escludendo quei dump dal training, le metriche sul test set restano invariate.
+
+`analisi_falsi_negativi.py` conta i malware con lo stesso metodo e ne riporta 626 nel test set: il numero corretto è 584.
+
+---
+
+### Uso dell'intelligenza artificiale
+Il codice del prototipo (`server.py`, `client.py`, `train_model.py`, `test_interop.py`) è stato sviluppato dall'autore e modificato con l'assistenza di un modello linguistico (Claude, Anthropic). Gli script di misura e di analisi sono stati sviluppati con la stessa assistenza. Le misura sono state eseguite dall'autore.

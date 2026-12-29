@@ -1,6 +1,6 @@
 # Prototipo PQC-FHE per la Threat Intelligence
 
-Proof of Concept della tesi magistrale "Progettazione e Analisi di un'Architettura  per la Threat Intelligence: Integrazione di Scambio chiavi Post-Quantum e Machine Learning Omomorfico.
+Proof of Concept della tesi magistrale "Progettazione e Analisi di un'Architettura Sicura per la Threat Intelligence: Integrazione di Scambio chiavi Post-Quantum e Machine Learning Omomorfico.
 
 Un client (infrastruttura critica) chiede a un server (CSIRT) di classificare un campione come benigno o malware, senza rivelargli né le feature né il verdetto:
 

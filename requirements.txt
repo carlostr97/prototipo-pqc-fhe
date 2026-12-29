@@ -8,7 +8,8 @@ xgboost==1.6.2
 scikit-learn==1.5.0
 pandas==2.0.3
 # pydantic: fissare la versione installata (pip show pydantic)
-pydantic
+pydantic==2.14.4
+psutil==7.2.2
 # liboqs-python 0.16.1-dev: versione di sviluppo dal repository GitHub
 # (richiede la libreria C liboqs 0.16.0)
 git+https://github.com/open-quantum-safe/liboqs-python.git

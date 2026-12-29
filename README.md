@@ -1,6 +1,6 @@
 # Prototipo PQC-FHE per la Threat Intelligence
 
-Proof of Concept della tesi magistrale "Progettazione e Analisi di un'Architettura Sicura per la Threat Intelligence: Integrazione di Scambio chiavi Post-Quantum e Machine Learning Omomorfico.
+Proof of Concept della tesi magistrale "Progettazione e Analisi di un'Architettura Sicura per la Threat Intelligence: Integrazione di Scambio chiavi Post-Quantum e Machine Learning Omomorfico".
 
 Un client (infrastruttura critica) chiede a un server (CSIRT) di classificare un campione come benigno o malware, senza rivelargli né le feature né il verdetto:
 
@@ -155,12 +155,12 @@ I file CSV e JSON nel repository sono i risultati riportati nella tesi.
 
 ---
 
-### Limite noto: identificativo troncanti
-Per 43 malware l'identificativo nel nome del file è troncato e `train_model.py` non lo riconosce: 40 di essi compaiono sia nel training sia nel test set. Il codice non è stato corretto, per mantenere riproducibili i risultati della tesi. `controllo_identificativi.py` mosta che, escludendo quei dump dal training, le metriche sul test set restano invariate.
+### Limite noto: identificativi troncanti
+Per 43 malware l'identificativo nel nome del file è troncato e `train_model.py` non lo riconosce: 40 di essi compaiono sia nel training sia nel test set. Il codice non è stato corretto, per mantenere riproducibili i risultati della tesi. `controllo_identificativi.py` mostra che, escludendo quei dump dal training, le metriche sul test set restano invariate.
 
 `analisi_falsi_negativi.py` conta i malware con lo stesso metodo e ne riporta 626 nel test set: il numero corretto è 584.
 
 ---
 
 ### Uso dell'intelligenza artificiale
-Il codice del prototipo (`server.py`, `client.py`, `train_model.py`, `test_interop.py`) è stato sviluppato dall'autore e modificato con l'assistenza di un modello linguistico (Claude, Anthropic). Gli script di misura e di analisi sono stati sviluppati con la stessa assistenza. Le misura sono state eseguite dall'autore.
+Il codice del prototipo (`server.py`, `client.py`, `train_model.py`, `test_interop.py`) è stato sviluppato dall'autore e modificato con l'assistenza di un modello linguistico (Claude, Anthropic). Gli script di misura e di analisi sono stati sviluppati con la stessa assistenza. Le misure sono state eseguite dall'autore.

@@ -92,7 +92,7 @@ Produce in `fhe_deployment/`:
 - `test_samples.csv` (25 campioni di test per classe, usati dal client)
 
 
-Risultati attesi sul test set (modello quantizzato in chiaro): accuratezza 0,977, recall 0,9963.
+Risultati attesi sul test set (modello quantizzato in chiaro): accuratezza 0,9977, recall 0,9963.
 Con `--fhe-test 10` lo script esegue anche 10 inferenze FHE di prova (circa 0.9 s ciascuno) e verifica che coincidano con il modello in chiaro.
 
 Per misurare l'effetto di `k` e `n_bits` sulle metriche:

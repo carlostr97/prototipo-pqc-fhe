@@ -4,7 +4,7 @@ Proof of Concept della tesi magistrale "Progettazione e Analisi di un'Architettu
 
 Un client (infrastruttura critica) chiede a un server (CSIRT) di classificare un campione come benigno o malware, senza rivelargli né le feature né il verdetto:
 
-1. client e server stabiliscono un canale con **ML-LEM-768** (FIPS 203) e **AES-256-GCM**;
+1. client e server stabiliscono un canale con **ML-KEM-768** (FIPS 203) e **AES-256-GCM**;
 2. il client cifra le feature con **FHE** (schema TFHE, tramite Concrete ML);
 3. il server esegue un modello XGBoost compilato in circuito omomorfo, senza mai vedere i dati in chiaro;
 4. il client decifra il verdetto.
@@ -16,20 +16,20 @@ Un client (infrastruttura critica) chiede a un server (CSIRT) di classificare un
 
 |File                | Ruolo                      ||
 |----------------|-------------------------------|-----------------------------|
-|`train_model.py`|Fase offline: pulizia del dataaset per campione, addestramento del modello quantizzato, compilazione FHE ed esportazione del pacchetto in `fhe_deployment/`
+|`train_model.py`|Fase offline: pulizia del dataset per campione, addestramento del modello quantizzato, compilazione FHE ed esportazione del pacchetto in `fhe_deployment/`
 |`server.py`|Server FastAPI: handshake ML-KEM-768, tunnel AES-256-GCM, inferenza FHE
 |`client.py`|Client: generazione delle chiavi FHE (nuove a ogni sessione), handshake, cifratura, invio e decifratura del verdetto
 |`test_interop.py`|Test separato di interoperabilità ML-KEM-768 tra liboqs e OpenSSL (tramite cryptography)
-|`requirement.txt`|Versioni delle librerie usate.
+|`requirements.txt`|Versioni delle librerie usate.
 
 
-Il dataset e la cartella `fhe_deployment/` non sono inclusi: il prima va scaricato, la seconda si rigenera con train_model.py.
+Il dataset e la cartella `fhe_deployment/` non sono inclusi: il primo va scaricato, la seconda si rigenera con train_model.py.
 
 ---
 
 
 
-### Requisi
+### Requisiti
 - **Python 3.11** (Concrete ML 1.9.0 richiede Python dalla 3.8 alla 3.12; non funziona la 3.13)
 - Ambiente di riferimento: macOS 27.3, Apple M1, 16GB di RAM
 
@@ -42,7 +42,7 @@ Il dataset e la cartella `fhe_deployment/` non sono inclusi: il prima va scarica
 |pydantic|2.14.4
 |uvicorn|0.55.0
 |requests|2.24.2
-xgboost / skikit-learn / pandas|1.6.2 / 1.5.0 / 2.0.3
+xgboost / scikit-learn / pandas|1.6.2 / 1.5.0 / 2.0.3
 
 ---
 
@@ -56,7 +56,7 @@ pip install -r requirements.txt
 
 **liboqs**. `liboqs-python` richiede la libreria C `liboqs` (versione 0.16.0). Per l'installazione seguire le istruzioni del repository ufficiale: https://github.com/open-quantum-safe/liboqs-python. La versione 0.16.1-dev usata nel prototipo è una versione di sviluppo installata dal repository GitHub.
 
-Verifica rapica che ML-KEM-768 sia disponibile:
+Verifica rapida che ML-KEM-768 sia disponibile:
 ```bash
 python -c "import oqs; print('ML-KEM-768' in oqs.get_enabled_kem_mechanisms())"
 ```
@@ -125,7 +125,7 @@ python test_interop.py
 python test_interop.py --n 1000
 ```
 
-Risulato atteso:
+Risultato atteso:
 - chiavi liboqs, incapsulamento `cryptography`: 100/100 segreti coincidenti;
 - chiavi `cryptography`, incapsulamento liboqs: 100/100 segreti coincidenti;
 - ciphertext alterato: 100/100 segreti diversi (rifiuto implicito di ML-KEM)
